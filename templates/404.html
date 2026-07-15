@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}404 · {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="section page-head fullheight-center">
+  <div class="container" style="text-align: center;">
+    <p class="mono error-code reveal">HTTP 404</p>
+    <h1 class="section-title reveal">This route was never dispatched.</h1>
+    <p class="page-intro reveal">
+      The page you're looking for doesn't exist — maybe the truck took a different street.
+    </p>
+    <p class="reveal" style="margin-top: 1.5rem;">
+      <a class="btn btn-primary" href="{{ url_for('index') }}">Back to base</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

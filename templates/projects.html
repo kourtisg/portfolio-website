@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_card %}
+
+{% block title %}Projects · {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="section page-head">
+  <div class="container">
+    <p class="section-kicker mono reveal">projects</p>
+    <h1 class="section-title reveal">Things I've built</h1>
+    <p class="page-intro reveal">
+      The real-world work comes first — apps with actual users. Below that, the
+      bootcamp projects where the fundamentals were forged.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="real-work">
+  <div class="container">
+    <h2 class="subsection-title reveal"><span class="dot dot-live" aria-hidden="true"></span> Real-world work</h2>
+    <div class="projects-grid">
+      {% for project in real %}
+      {{ project_card(project) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="course-work">
+  <div class="container">
+    <h2 class="subsection-title reveal"><span class="dot dot-course" aria-hidden="true"></span> Bootcamp highlights</h2>
+    <p class="page-intro reveal">A selection from 100 Days of Code — the projects that taught me the most.</p>
+    <div class="projects-grid">
+      {% for project in course %}
+      {{ project_card(project) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

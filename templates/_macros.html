@@ -1,0 +1,50 @@
+{# Reusable pieces shared by several pages. #}
+
+{% macro cover(project) -%}
+{# Generative SVG cover — unique gradient + pattern per project, zero image files. #}
+<svg class="cover-svg" viewBox="0 0 640 360" role="img"
+     aria-label="Cover artwork for {{ project.title }}" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="grad-{{ project.slug }}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{ project.accent }}" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="{{ project.accent }}" stop-opacity="0.04"/>
+    </linearGradient>
+    <pattern id="dots-{{ project.slug }}" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="{{ project.accent }}" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#grad-{{ project.slug }})"/>
+  <rect width="640" height="360" fill="url(#dots-{{ project.slug }})"/>
+  <circle cx="530" cy="70" r="130" fill="{{ project.accent }}" opacity="0.12"/>
+  <circle cx="90" cy="330" r="90" fill="{{ project.accent }}" opacity="0.10"/>
+  <path d="M0 285 C 160 235, 300 335, 640 265 L 640 360 L 0 360 Z"
+        fill="{{ project.accent }}" opacity="0.16"/>
+  <text x="48" y="215" class="cover-emblem" fill="{{ project.accent }}">{{ project.emblem }}</text>
+</svg>
+{%- endmacro %}
+
+{% macro project_card(project) -%}
+<article class="project-card reveal">
+  <a class="card-link" href="{{ url_for('project_detail', slug=project.slug) }}"
+     aria-label="Read more about {{ project.title }}">
+    <div class="card-cover">
+      {{ cover(project) }}
+      <span class="card-status" style="--accent: {{ project.accent }}">{{ project.status }}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-year">{{ project.year }}</span>
+        <span class="card-kind">{{ "Real-world" if project.kind == "real" else "Bootcamp" }}</span>
+      </div>
+      <h3 class="card-title">{{ project.title }}</h3>
+      <p class="card-tagline">{{ project.tagline }}</p>
+      <ul class="tech-tags">
+        {% for tech in project.tech[:4] %}
+        <li>{{ tech }}</li>
+        {% endfor %}
+        {% if project.tech | length > 4 %}<li>+{{ project.tech | length - 4 }}</li>{% endif %}
+      </ul>
+    </div>
+  </a>
+</article>
+{%- endmacro %}

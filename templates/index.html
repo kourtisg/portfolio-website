@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_card %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <p class="hero-kicker mono reveal">~/portfolio $ whoami</p>
+    <h1 class="hero-title reveal">
+      Hi, I'm <span class="accent">{{ site.name }}</span>.<br>
+      I build <span class="rotator" id="rotator" data-roles='{{ site.roles_rotator | tojson }}'>{{ site.roles_rotator[0] }}</span><span class="rotator-caret" aria-hidden="true"></span>
+    </h1>
+    <p class="hero-tagline reveal">{{ site.tagline }}</p>
+
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="{{ url_for('projects') }}">View my projects</a>
+      <a class="btn btn-ghost" href="{{ url_for('contact') }}">Get in touch</a>
+    </div>
+
+    <dl class="hero-stats reveal">
+      <div><dt>3</dt><dd>apps in one live ecosystem</dd></div>
+      <div><dt>100+</dt><dd>days of code, and counting</dd></div>
+      <div><dt>0€</dt><dd>hosting costs — by design</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="section-kicker mono reveal">01 · about</p>
+    <h2 class="section-title reveal">From daily exercises<br>to software people rely on</h2>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I started with the <strong>100 Days of Code</strong> Python bootcamp and made a
+          simple promise: write code every day. Somewhere between the turtle games and
+          the Flask servers, the exercises stopped being exercises.
+        </p>
+        <p>
+          Today my main work is the <strong>RecycleOps ecosystem</strong> — three apps
+          (operators' desktop, drivers' tablet, citizens' mobile) that run a
+          municipality's recycling collection on a shared Firebase backend. Real trucks
+          follow routes my code planned. That still feels great every single time.
+        </p>
+        <p>
+          I care about software that is <em>useful, fast and free to run</em>: free
+          tiers, open data, no unnecessary dependencies — and interfaces that people
+          understand without a manual.
+        </p>
+      </div>
+
+      <aside class="now-card reveal" aria-label="What I'm building now">
+        <p class="now-label mono">// currently building</p>
+        <h3>RecycleOps ecosystem</h3>
+        <p>Live GPS fleet tracking, truck-aware routing and realtime dispatch between three apps — all on free tiers.</p>
+        <ul class="now-points">
+          <li>Desktop · Electron + React</li>
+          <li>Truck · React Native + Expo</li>
+          <li>Citizens · React Native + Expo</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <p class="section-kicker mono reveal">02 · toolbox</p>
+    <h2 class="section-title reveal">What I work with</h2>
+
+    <div class="skills-grid">
+      {% for group in skill_groups %}
+      <div class="skill-group reveal">
+        <h3>{{ group.title }}</h3>
+        <ul class="chip-list">
+          {% for skill in group.skills %}
+          <li class="chip">{{ skill }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="container">
+    <p class="section-kicker mono reveal">03 · selected work</p>
+    <div class="section-head reveal">
+      <h2 class="section-title">Featured projects</h2>
+      <a class="text-link" href="{{ url_for('projects') }}">All projects →</a>
+    </div>
+
+    <div class="projects-grid">
+      {% for project in featured %}
+      {{ project_card(project) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="section section-alt" id="path">
+  <div class="container">
+    <p class="section-kicker mono reveal">04 · the path</p>
+    <h2 class="section-title reveal">How I got here</h2>
+
+    <ol class="timeline">
+      {% for step in timeline %}
+      <li class="timeline-item reveal">
+        <span class="timeline-period mono">{{ step.period }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section cta-section">
+  <div class="container cta-card reveal">
+    <h2>Have an idea that should exist?</h2>
+    <p>I'm open to collaborations, junior roles and interesting problems — especially ones involving maps, realtime data or automation.</p>
+    <a class="btn btn-primary" href="{{ url_for('contact') }}">Say hello</a>
+  </div>
+</section>
+
+{% endblock %}

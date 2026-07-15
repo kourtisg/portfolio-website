@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cover, project_card %}
+
+{% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
+
+{% block content %}
+<article class="section project-page">
+  <div class="container">
+    <nav class="breadcrumb mono reveal" aria-label="Breadcrumb">
+      <a href="{{ url_for('projects') }}">projects</a> / <span>{{ project.slug }}</span>
+    </nav>
+
+    <header class="project-head reveal">
+      <div class="project-head-text">
+        <p class="card-meta">
+          <span class="card-year">{{ project.year }}</span>
+          <span class="card-kind">{{ "Real-world" if project.kind == "real" else "Bootcamp project" }}</span>
+          <span class="card-status inline" style="--accent: {{ project.accent }}">{{ project.status }}</span>
+        </p>
+        <h1 class="section-title">{{ project.title }}</h1>
+        <p class="page-intro">{{ project.tagline }}</p>
+      </div>
+    </header>
+
+    <div class="project-cover reveal">
+      {{ cover(project) }}
+    </div>
+
+    <div class="project-layout">
+      <div class="project-main reveal">
+        <h2>About this project</h2>
+        <p>{{ project.summary }}</p>
+
+        <h2>Highlights</h2>
+        <ul class="highlight-list">
+          {% for item in project.highlights %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+
+        <div class="learned-card">
+          <p class="now-label mono">// what it taught me</p>
+          <p>{{ project.learned }}</p>
+        </div>
+      </div>
+
+      <aside class="project-side reveal">
+        <div class="side-block">
+          <h3 class="mono side-label">role</h3>
+          <p>{{ project.role }}</p>
+        </div>
+        <div class="side-block">
+          <h3 class="mono side-label">stack</h3>
+          <ul class="tech-tags">
+            {% for tech in project.tech %}
+            <li>{{ tech }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="side-block">
+          <h3 class="mono side-label">interested?</h3>
+          <p><a class="text-link" href="{{ url_for('contact') }}">Ask me about it →</a></p>
+        </div>
+      </aside>
+    </div>
+
+    {% if others %}
+    <section class="more-projects">
+      <h2 class="subsection-title reveal">More like this</h2>
+      <div class="projects-grid">
+        {% for other in others %}
+        {{ project_card(other) }}
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}
